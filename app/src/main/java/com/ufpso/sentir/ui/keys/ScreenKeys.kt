@@ -13,3 +13,6 @@ data object ReportEmergencyRoute
 
 data object ProfileRoute
 data object EditProfileRoute
+
+data object LoginRoute
+data object RegisterRoute

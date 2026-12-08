@@ -15,9 +15,7 @@ import com.ufpso.sentir.ui.screens.*
 
 @Composable
 fun MyApp(modifier: Modifier = Modifier) {
-    val backStack = remember {
-        mutableStateListOf<Any>(DashboardRoute) // empieza en el dashboard
-    }
+    val backStack = remember { mutableStateListOf<Any>(LoginRoute) }
 
     // Navegación de la barra inferior: limpia la pila y va al destino
     fun navigateTo(destination: BottomDestination) {
@@ -156,6 +154,35 @@ fun MyApp(modifier: Modifier = Modifier) {
                         onEditProfileClick = { /* próximamente: backStack.add(EditProfileRoute) */ },
                         onReportClick = { /* próximamente: detalle del reporte */ },
                         onBottomDestinationClick = ::navigateTo
+                    )
+                }
+
+                is LoginRoute -> NavEntry(key) {
+                    LoginScreen(
+                        onLogin = { _, _ ->
+                            // próximamente: AuthViewModel.login(...) con Supabase
+                            backStack.clear()
+                            backStack.add(DashboardRoute)
+                        },
+                        loginError = null,   // luego vendrá del ViewModel
+                        isLoading = false,   // luego vendrá del ViewModel
+                        onNavigateToRegister = { backStack.add(RegisterRoute) },
+                        onGuestClick = {
+                            backStack.clear()
+                            backStack.add(DashboardRoute)
+                        }
+                    )
+                }
+
+                is RegisterRoute -> NavEntry(key) {
+                    RegisterScreen(
+                        onRegister = { _, _, _, _ ->
+                            // próximamente: AuthViewModel.register(...) con Supabase
+                            backStack.removeLastOrNull() // vuelve al login al terminar
+                        },
+                        registerError = null,
+                        isLoading = false,
+                        onBackToLogin = { backStack.removeLastOrNull() }
                     )
                 }
 
