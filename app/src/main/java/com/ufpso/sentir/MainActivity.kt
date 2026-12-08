@@ -1,0 +1,20 @@
+package com.ufpso.sentir
+
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import com.ufpso.sentir.ui.MyApp
+import com.ufpso.sentir.ui.theme.SENTIRTheme
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContent {
+            SENTIRTheme {
+                MyApp()
+            }
+        }
+    }
+}

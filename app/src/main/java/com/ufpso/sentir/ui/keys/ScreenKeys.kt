@@ -1,0 +1,11 @@
+package com.ufpso.sentir.ui.keys
+
+data object DashboardRoute
+data object SearchRoute
+data object EmergencyRoute
+data object InfoRoute
+
+data object MissingPersonsRoute
+data object EmergencyStatusRoute
+
+data object ReportMissingPersonRoute
