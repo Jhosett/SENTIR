@@ -43,7 +43,7 @@ fun MyApp(modifier: Modifier = Modifier) {
                         onNotificationsClick = { /* próximamente */ },
                         onProfileClick = { /* próximamente */ },
                         onMissingPersonsClick = { backStack.add(MissingPersonsRoute) },
-                        onEmergencyStatusClick = { backStack.add(EmergencyStatusRoute) },
+                        onEmergencyStatusClick = { backStack.add(EmergencyRoute) },
                         onBottomDestinationClick = ::navigateTo
                     )
                 }
@@ -66,6 +66,38 @@ fun MyApp(modifier: Modifier = Modifier) {
                     var form by remember { mutableStateOf(ReportFormState()) }
 
                     ReportFormScreen(
+                        state = form,
+                        onStateChange = { form = it },
+                        isSubmitting = false, // luego vendrá del ViewModel
+                        onSubmit = {
+                            // próximamente: enviar `form` a Supabase
+                            backStack.removeLastOrNull()
+                        },
+                        onExit = { backStack.removeLastOrNull() },
+                        onNotificationsClick = { /* próximamente */ },
+                        onProfileClick = { /* próximamente */ },
+                        onBottomDestinationClick = ::navigateTo
+                    )
+                }
+
+                is EmergencyRoute -> NavEntry(key) {
+                    EmergencyScreen(
+                        // Por ahora vacío. Luego vendrá del ViewModel con los datos de Supabase
+                        uiState = EmergencyUiState.Success(emptyList()),
+                        onNotificationsClick = { /* próximamente */ },
+                        onProfileClick = { /* próximamente */ },
+                        onFilterClick = { /* próximamente */ },
+                        onReportClick = { backStack.add(ReportEmergencyRoute) },
+                        onReportItemClick = { /* próximamente: detalle */ },
+                        onRetryClick = { /* próximamente: recargar */ },
+                        onBottomDestinationClick = ::navigateTo
+                    )
+                }
+
+                is ReportEmergencyRoute -> NavEntry(key) {
+                    var form by remember { mutableStateOf(EmergencyFormState()) }
+
+                    EmergencyFormScreen(
                         state = form,
                         onStateChange = { form = it },
                         isSubmitting = false, // luego vendrá del ViewModel

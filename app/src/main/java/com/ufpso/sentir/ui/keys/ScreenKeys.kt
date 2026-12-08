@@ -9,3 +9,4 @@ data object MissingPersonsRoute
 data object EmergencyStatusRoute
 
 data object ReportMissingPersonRoute
+data object ReportEmergencyRoute
