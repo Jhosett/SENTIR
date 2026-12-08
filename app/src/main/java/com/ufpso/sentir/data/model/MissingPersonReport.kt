@@ -1,8 +1,8 @@
 package com.ufpso.sentir.data.model
 
 enum class ReportStatus(val label: String) {
-    MISSING("Desaparecida"),
-    FOUND("Encontrada")
+    MISSING("En búsqueda"),
+    FOUND("Encontrado")
 }
 
 data class MissingPersonReport(
@@ -12,5 +12,6 @@ data class MissingPersonReport(
     val lastSeenLocation: String,
     val reportedAt: String,
     val photoUrl: String? = null,
-    val status: ReportStatus = ReportStatus.MISSING
+    val status: ReportStatus = ReportStatus.MISSING,
+    val age: Int? = null
 )

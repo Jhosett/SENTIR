@@ -10,3 +10,6 @@ data object EmergencyStatusRoute
 
 data object ReportMissingPersonRoute
 data object ReportEmergencyRoute
+
+data object ProfileRoute
+data object EditProfileRoute

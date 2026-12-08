@@ -28,6 +28,7 @@ import com.ufpso.sentir.ui.components.SentirBottomBar
 import com.ufpso.sentir.ui.components.SentirTopBar
 import com.ufpso.sentir.ui.components.StateMessage
 import com.ufpso.sentir.ui.theme.SENTIRTheme
+import com.ufpso.sentir.ui.components.EmergencyStatusChip
 
 /** Estados de la pantalla. El ViewModel con Supabase emitirá uno de estos. */
 sealed interface EmergencyUiState {
@@ -244,27 +245,6 @@ private fun EmergencyCard(
                 }
             }
         }
-    }
-}
-
-/** Rojo = activa, azul = controlada, verde = resuelta */
-@Composable
-private fun EmergencyStatusChip(status: EmergencyStatus) {
-    val colors = MaterialTheme.colorScheme
-    val (container, content) = when (status) {
-        EmergencyStatus.ACTIVE -> colors.primaryContainer to colors.onPrimaryContainer
-        EmergencyStatus.CONTROLLED -> colors.secondaryContainer to colors.onSecondaryContainer
-        EmergencyStatus.RESOLVED -> colors.tertiaryContainer to colors.onTertiaryContainer
-    }
-
-    Surface(shape = RoundedCornerShape(50), color = container) {
-        Text(
-            text = status.label,
-            style = MaterialTheme.typography.labelSmall,
-            fontWeight = FontWeight.SemiBold,
-            color = content,
-            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
-        )
     }
 }
 

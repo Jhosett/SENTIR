@@ -29,6 +29,7 @@ import com.ufpso.sentir.ui.components.BottomDestination
 import com.ufpso.sentir.ui.components.SentirBottomBar
 import com.ufpso.sentir.ui.components.SentirTopBar
 import com.ufpso.sentir.ui.theme.SENTIRTheme
+import com.ufpso.sentir.ui.components.MissingStatusChip
 
 /**
  * Los 3 estados posibles de la pantalla.
@@ -208,7 +209,7 @@ private fun ReportCard(
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f)
                     )
-                    StatusChip(status = report.status)
+                    MissingStatusChip(status = report.status)
                 }
 
                 Text(
@@ -237,26 +238,6 @@ private fun ReportCard(
                 }
             }
         }
-    }
-}
-
-/** Rojo = desaparecida (alerta), verde = encontrada (estado seguro) */
-@Composable
-private fun StatusChip(status: ReportStatus) {
-    val colors = MaterialTheme.colorScheme
-    val (container, content) = when (status) {
-        ReportStatus.MISSING -> colors.primaryContainer to colors.onPrimaryContainer
-        ReportStatus.FOUND -> colors.tertiaryContainer to colors.onTertiaryContainer
-    }
-
-    Surface(shape = RoundedCornerShape(50), color = container) {
-        Text(
-            text = status.label,
-            style = MaterialTheme.typography.labelSmall,
-            fontWeight = FontWeight.SemiBold,
-            color = content,
-            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
-        )
     }
 }
 

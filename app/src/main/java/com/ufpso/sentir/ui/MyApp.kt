@@ -1,15 +1,17 @@
 package com.ufpso.sentir.ui
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.ui.NavDisplay
 import com.ufpso.sentir.ui.components.BottomDestination
 import com.ufpso.sentir.ui.keys.*
 import com.ufpso.sentir.ui.screens.*
-import androidx.compose.runtime.*
 
 @Composable
 fun MyApp(modifier: Modifier = Modifier) {
@@ -32,6 +34,13 @@ fun MyApp(modifier: Modifier = Modifier) {
         }
     }
 
+    // Abre el perfil desde cualquier pantalla sin duplicarlo en la cima de la pila
+    fun openProfile() {
+        if (backStack.lastOrNull() != ProfileRoute) {
+            backStack.add(ProfileRoute)
+        }
+    }
+
     NavDisplay(
         backStack = backStack,
         modifier = modifier,
@@ -41,7 +50,7 @@ fun MyApp(modifier: Modifier = Modifier) {
                 is DashboardRoute -> NavEntry(key) {
                     DashboardScreen(
                         onNotificationsClick = { /* próximamente */ },
-                        onProfileClick = { /* próximamente */ },
+                        onProfileClick = ::openProfile,
                         onMissingPersonsClick = { backStack.add(MissingPersonsRoute) },
                         onEmergencyStatusClick = { backStack.add(EmergencyRoute) },
                         onBottomDestinationClick = ::navigateTo
@@ -53,7 +62,7 @@ fun MyApp(modifier: Modifier = Modifier) {
                         // Por ahora vacío. Luego vendrá del ViewModel con los datos de Supabase
                         uiState = SearchUiState.Success(emptyList()),
                         onNotificationsClick = { /* próximamente */ },
-                        onProfileClick = { /* próximamente */ },
+                        onProfileClick = ::openProfile,
                         onFilterClick = { /* próximamente */ },
                         onReportClick = { backStack.add(ReportMissingPersonRoute) },
                         onReportItemClick = { /* próximamente: detalle */ },
@@ -75,7 +84,7 @@ fun MyApp(modifier: Modifier = Modifier) {
                         },
                         onExit = { backStack.removeLastOrNull() },
                         onNotificationsClick = { /* próximamente */ },
-                        onProfileClick = { /* próximamente */ },
+                        onProfileClick = ::openProfile,
                         onBottomDestinationClick = ::navigateTo
                     )
                 }
@@ -85,7 +94,7 @@ fun MyApp(modifier: Modifier = Modifier) {
                         // Por ahora vacío. Luego vendrá del ViewModel con los datos de Supabase
                         uiState = EmergencyUiState.Success(emptyList()),
                         onNotificationsClick = { /* próximamente */ },
-                        onProfileClick = { /* próximamente */ },
+                        onProfileClick = ::openProfile,
                         onFilterClick = { /* próximamente */ },
                         onReportClick = { backStack.add(ReportEmergencyRoute) },
                         onReportItemClick = { /* próximamente: detalle */ },
@@ -107,14 +116,48 @@ fun MyApp(modifier: Modifier = Modifier) {
                         },
                         onExit = { backStack.removeLastOrNull() },
                         onNotificationsClick = { /* próximamente */ },
-                        onProfileClick = { /* próximamente */ },
+                        onProfileClick = ::openProfile,
                         onBottomDestinationClick = ::navigateTo
                     )
                 }
 
-                // Las demás pantallas las iremos agregando aquí:
-                // is SearchRoute -> NavEntry(key) { SearchScreen(...) }
-                // is MissingPersonsRoute -> NavEntry(key) { MissingPersonsScreen(...) }
+                is InfoRoute -> NavEntry(key) {
+                    InfoScreen(
+                        // Por ahora vacío. Luego vendrá del ViewModel con TODOS los reportes de Supabase
+                        missingState = InfoListState.Success(emptyList()),
+                        emergencyState = InfoListState.Success(emptyList()),
+                        onNotificationsClick = { /* próximamente */ },
+                        onProfileClick = ::openProfile,
+                        onFilterClick = { /* próximamente */ },
+                        onMissingClick = { /* próximamente: detalle */ },
+                        onEmergencyClick = { /* próximamente: detalle */ },
+                        onRetryClick = { /* próximamente: recargar */ },
+                        onBottomDestinationClick = ::navigateTo
+                    )
+                }
+
+                is ProfileRoute -> NavEntry(key) {
+                    // Por ahora datos de prueba; luego vendrán del ViewModel / Supabase
+                    val profile = remember {
+                        UserProfileUi(
+                            fullName = "Nombre y Apellidos",
+                            roleLabel = "Ciudadanos",
+                            phone = "+57 300 000 0000",
+                            email = "usuario@correo.com"
+                        )
+                    }
+                    val reports = remember { emptyList<MissingPersonReportUi>() }
+
+                    ProfileScreen(
+                        profile = profile,
+                        reports = reports,
+                        onNotificationsClick = { /* próximamente */ },
+                        onProfileClick = ::openProfile,
+                        onEditProfileClick = { /* próximamente: backStack.add(EditProfileRoute) */ },
+                        onReportClick = { /* próximamente: detalle del reporte */ },
+                        onBottomDestinationClick = ::navigateTo
+                    )
+                }
 
                 else -> error("Ruta desconocida: $key")
             }
