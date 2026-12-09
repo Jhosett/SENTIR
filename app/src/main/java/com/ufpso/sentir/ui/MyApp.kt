@@ -12,10 +12,13 @@ import androidx.navigation3.ui.NavDisplay
 import com.ufpso.sentir.ui.components.BottomDestination
 import com.ufpso.sentir.ui.keys.*
 import com.ufpso.sentir.ui.screens.*
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.ufpso.sentir.ui.viewmodel.AuthViewModel
 
 @Composable
 fun MyApp(modifier: Modifier = Modifier) {
     val backStack = remember { mutableStateListOf<Any>(LoginRoute) }
+    val authViewModel: AuthViewModel = viewModel()
 
     // Navegación de la barra inferior: limpia la pila y va al destino
     fun navigateTo(destination: BottomDestination) {
@@ -159,30 +162,35 @@ fun MyApp(modifier: Modifier = Modifier) {
 
                 is LoginRoute -> NavEntry(key) {
                     LoginScreen(
-                        onLogin = { _, _ ->
-                            // próximamente: AuthViewModel.login(...) con Supabase
-                            backStack.clear()
-                            backStack.add(DashboardRoute)
+                        onLogin = { email, password ->
+                            authViewModel.login(email, password) {
+                                backStack.clear()
+                                backStack.add(DashboardRoute)
+                            }
                         },
-                        loginError = null,   // luego vendrá del ViewModel
-                        isLoading = false,   // luego vendrá del ViewModel
-                        onNavigateToRegister = { backStack.add(RegisterRoute) },
-                        onGuestClick = {
-                            backStack.clear()
-                            backStack.add(DashboardRoute)
-                        }
+                        loginError = authViewModel.loginError,
+                        isLoading = authViewModel.isLoading,
+                        onNavigateToRegister = {
+                            authViewModel.clearErrors()
+                            backStack.add(RegisterRoute)
+                        },
+                        onGuestClick = { /* por ahora vacío */ }
                     )
                 }
 
                 is RegisterRoute -> NavEntry(key) {
                     RegisterScreen(
-                        onRegister = { _, _, _, _ ->
-                            // próximamente: AuthViewModel.register(...) con Supabase
-                            backStack.removeLastOrNull() // vuelve al login al terminar
+                        onRegister = { request ->
+                            authViewModel.register(request) {
+                                backStack.removeLastOrNull() // vuelve al login
+                            }
                         },
-                        registerError = null,
-                        isLoading = false,
-                        onBackToLogin = { backStack.removeLastOrNull() }
+                        registerError = authViewModel.registerError,
+                        isLoading = authViewModel.isLoading,
+                        onBackToLogin = {
+                            authViewModel.clearErrors()
+                            backStack.removeLastOrNull()
+                        }
                     )
                 }
 

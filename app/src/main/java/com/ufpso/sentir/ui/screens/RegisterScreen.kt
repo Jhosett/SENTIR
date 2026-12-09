@@ -22,6 +22,7 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.ufpso.sentir.data.remote.RegisterRequest
 import com.ufpso.sentir.ui.components.AuthErrorBanner
 import com.ufpso.sentir.ui.components.AuthHeader
 import com.ufpso.sentir.ui.components.PasswordField
@@ -32,7 +33,7 @@ private const val MIN_PASSWORD = 8
 
 @Composable
 fun RegisterScreen(
-    onRegister: (fullName: String, phone: String, email: String, password: String) -> Unit,
+    onRegister: (request: RegisterRequest) -> Unit,
     registerError: String?,
     isLoading: Boolean,
     onBackToLogin: () -> Unit,
@@ -41,7 +42,8 @@ fun RegisterScreen(
     val colors = MaterialTheme.colorScheme
     val accent = colors.primary
 
-    var fullName by rememberSaveable { mutableStateOf("") }
+    var firstNames by rememberSaveable { mutableStateOf("") }
+    var lastNames by rememberSaveable { mutableStateOf("") }
     var phone by rememberSaveable { mutableStateOf("") }
     var email by rememberSaveable { mutableStateOf("") }
     var password by rememberSaveable { mutableStateOf("") }
@@ -49,16 +51,29 @@ fun RegisterScreen(
     var acceptedTerms by rememberSaveable { mutableStateOf(false) }
     var showErrors by rememberSaveable { mutableStateOf(false) }
 
-    val nameValid = fullName.trim().length >= 3
+    val firstNamesValid = firstNames.trim().length >= 2
+    val lastNamesValid = lastNames.trim().length >= 2
     val phoneValid = phone.length in 7..12
     val emailValid = Patterns.EMAIL_ADDRESS.matcher(email.trim()).matches()
     val passwordValid = password.length >= MIN_PASSWORD
     val confirmValid = confirmPassword == password && confirmPassword.isNotEmpty()
-    val allValid = nameValid && phoneValid && emailValid && passwordValid && confirmValid && acceptedTerms
+    val allValid = firstNamesValid && lastNamesValid && phoneValid && emailValid && passwordValid && confirmValid && acceptedTerms
 
     fun submit() {
         if (isLoading) return
-        if (allValid) onRegister(fullName.trim(), phone, email.trim(), password) else showErrors = true
+        if (allValid) {
+            val request = RegisterRequest(
+                firstNames = firstNames.trim(),
+                lastNames = lastNames.trim(),
+                phone = phone,
+                email = email.trim(),
+                password = password,
+                acceptsDataProcessing = acceptedTerms
+            )
+            onRegister(request)
+        } else {
+            showErrors = true
+        }
     }
 
     Scaffold(
@@ -95,13 +110,30 @@ fun RegisterScreen(
                 if (registerError != null) AuthErrorBanner(message = registerError)
 
                 OutlinedTextField(
-                    value = fullName,
-                    onValueChange = { fullName = it },
+                    value = firstNames,
+                    onValueChange = { firstNames = it },
                     modifier = Modifier.fillMaxWidth(),
-                    label = { Text("Nombre completo") },
+                    label = { Text("Nombres") },
                     leadingIcon = { Icon(Icons.Default.Person, contentDescription = null) },
-                    isError = showErrors && !nameValid,
-                    supportingText = { if (showErrors && !nameValid) Text("Escribe tu nombre y apellido") },
+                    isError = showErrors && !firstNamesValid,
+                    supportingText = { if (showErrors && !firstNamesValid) Text("Escribe tus nombres") },
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(
+                        capitalization = KeyboardCapitalization.Words,
+                        imeAction = ImeAction.Next
+                    ),
+                    shape = RoundedCornerShape(14.dp),
+                    colors = sentirFieldColors(accent)
+                )
+
+                OutlinedTextField(
+                    value = lastNames,
+                    onValueChange = { lastNames = it },
+                    modifier = Modifier.fillMaxWidth(),
+                    label = { Text("Apellidos") },
+                    leadingIcon = { Icon(Icons.Default.Person, contentDescription = null) },
+                    isError = showErrors && !lastNamesValid,
+                    supportingText = { if (showErrors && !lastNamesValid) Text("Escribe tus apellidos") },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(
                         capitalization = KeyboardCapitalization.Words,
@@ -245,7 +277,7 @@ fun RegisterScreen(
 private fun RegisterLightPreview() {
     SENTIRTheme(darkTheme = false) {
         RegisterScreen(
-            onRegister = { _, _, _, _ -> }, registerError = null,
+            onRegister = {}, registerError = null,
             isLoading = false, onBackToLogin = {}
         )
     }
@@ -256,7 +288,7 @@ private fun RegisterLightPreview() {
 private fun RegisterDarkPreview() {
     SENTIRTheme(darkTheme = true) {
         RegisterScreen(
-            onRegister = { _, _, _, _ -> }, registerError = "Este correo ya está registrado",
+            onRegister = {}, registerError = "Este correo ya está registrado",
             isLoading = false, onBackToLogin = {}
         )
     }
