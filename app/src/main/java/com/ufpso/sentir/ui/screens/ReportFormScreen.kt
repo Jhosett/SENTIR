@@ -1,5 +1,7 @@
 package com.ufpso.sentir.ui.screens
 
+import android.annotation.SuppressLint
+
 import android.graphics.BitmapFactory
 import android.net.Uri
 import androidx.activity.compose.BackHandler
@@ -10,6 +12,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -44,7 +47,6 @@ import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.Icon
@@ -147,6 +149,8 @@ data class ReportFormState(
 
 private val stepTitles = listOf("Datos de la persona", "Descripción", "Foto y contacto")
 
+@SuppressLint("NewApi")
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ReportFormScreen(
     state: ReportFormState,
@@ -480,7 +484,7 @@ private fun DocumentTypeDropdown(
             colors = fieldColors(),
             modifier = Modifier
                 .fillMaxWidth()
-                .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
+                .menuAnchor()
         )
         ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             DocumentType.entries.forEach { type ->

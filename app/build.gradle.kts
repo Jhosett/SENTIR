@@ -7,7 +7,7 @@ plugins {
 
 android {
     namespace = "com.ufpso.sentir"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.ufpso.sentir"
@@ -54,11 +54,13 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
-    implementation("androidx.navigation3:navigation3-runtime:1.0.0-alpha01")
-    implementation("androidx.navigation3:navigation3-ui:1.0.0-alpha01")
+    implementation("androidx.navigation3:navigation3-runtime:1.0.0")
+    implementation("androidx.navigation3:navigation3-ui:1.0.0")
+    implementation("androidx.navigationevent:navigationevent:1.0.0")
+    implementation("androidx.navigationevent:navigationevent-compose:1.0.0")
     implementation("androidx.compose.material:material-icons-extended")
     // Para usar viewModel() dentro de Compose
-    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")
+    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.10.0")
 
     implementation("com.squareup.retrofit2:retrofit:2.11.0")
     implementation("com.squareup.retrofit2:converter-kotlinx-serialization:2.11.0")

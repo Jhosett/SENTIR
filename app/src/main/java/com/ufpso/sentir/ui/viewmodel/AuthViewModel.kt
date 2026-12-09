@@ -7,16 +7,14 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.ufpso.sentir.data.AuthRepository
-import com.ufpso.sentir.data.remote.ApiClient
+import com.ufpso.sentir.data.SentirApi
 import com.ufpso.sentir.data.remote.RegisterRequest
-import com.ufpso.sentir.data.remote.TokenStore
 import com.ufpso.sentir.data.remote.UserDto
 import kotlinx.coroutines.launch
 
 class AuthViewModel(app: Application) : AndroidViewModel(app) {
 
-    private val tokenStore = TokenStore(app)
-    private val repo = AuthRepository(ApiClient.apiService, tokenStore)
+    private val repo: AuthRepository get() = SentirApi.auth
 
     var loginError by mutableStateOf<String?>(null)
         private set

@@ -1,5 +1,6 @@
 package com.ufpso.sentir.ui.screens
 
+import android.annotation.SuppressLint
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -73,6 +74,7 @@ data class EmergencyFormState(
 
 // ---------- PANTALLA ----------
 
+@SuppressLint("NewApi")
 @OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class)
 @Composable
 fun EmergencyFormScreen(
@@ -351,7 +353,7 @@ private fun EmergencyTypeDropdown(
             colors = sentirFieldColors(accent),
             modifier = Modifier
                 .fillMaxWidth()
-                .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
+                .menuAnchor()
         )
         ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             EmergencyType.entries.forEach { type ->
