@@ -30,7 +30,7 @@ import com.ufpso.sentir.ui.components.StateMessage
 import com.ufpso.sentir.ui.theme.SENTIRTheme
 import com.ufpso.sentir.ui.components.EmergencyStatusChip
 
-/** Estados de la pantalla. El ViewModel con Supabase emitirá uno de estos. */
+/** Estados de la pantalla que expondrá el ViewModel conectado a Room. */
 sealed interface EmergencyUiState {
     data object Loading : EmergencyUiState
     data class Success(val reports: List<EmergencyReport>) : EmergencyUiState

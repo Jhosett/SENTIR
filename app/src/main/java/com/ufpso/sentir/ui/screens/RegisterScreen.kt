@@ -22,7 +22,7 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.ufpso.sentir.data.remote.RegisterRequest
+import com.ufpso.sentir.data.model.RegisterRequest
 import com.ufpso.sentir.ui.components.AuthErrorBanner
 import com.ufpso.sentir.ui.components.AuthHeader
 import com.ufpso.sentir.ui.components.PasswordField
