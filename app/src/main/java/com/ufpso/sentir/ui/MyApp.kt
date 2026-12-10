@@ -60,7 +60,7 @@ fun MyApp(modifier: Modifier = Modifier) {
 
                 is SearchRoute -> NavEntry(key) {
                     SearchScreen(
-                        // Por ahora vacío; luego vendrá del ViewModel con datos de Room.
+                        // Por ahora vacío. Luego vendrá del ViewModel con los datos de Supabase
                         uiState = SearchUiState.Success(emptyList()),
                         onNotificationsClick = { /* próximamente */ },
                         onProfileClick = ::openProfile,
@@ -80,7 +80,7 @@ fun MyApp(modifier: Modifier = Modifier) {
                         onStateChange = { form = it },
                         isSubmitting = false, // luego vendrá del ViewModel
                         onSubmit = {
-                            // Próximamente: guardar `form` en Room.
+                            // próximamente: enviar `form` a Supabase
                             backStack.removeLastOrNull()
                         },
                         onExit = { backStack.removeLastOrNull() },
@@ -92,7 +92,7 @@ fun MyApp(modifier: Modifier = Modifier) {
 
                 is EmergencyRoute -> NavEntry(key) {
                     EmergencyScreen(
-                        // Por ahora vacío; luego vendrá del ViewModel con datos de Room.
+                        // Por ahora vacío. Luego vendrá del ViewModel con los datos de Supabase
                         uiState = EmergencyUiState.Success(emptyList()),
                         onNotificationsClick = { /* próximamente */ },
                         onProfileClick = ::openProfile,
@@ -112,7 +112,7 @@ fun MyApp(modifier: Modifier = Modifier) {
                         onStateChange = { form = it },
                         isSubmitting = false, // luego vendrá del ViewModel
                         onSubmit = {
-                            // Próximamente: guardar `form` en Room.
+                            // próximamente: enviar `form` a Supabase
                             backStack.removeLastOrNull()
                         },
                         onExit = { backStack.removeLastOrNull() },
@@ -124,7 +124,7 @@ fun MyApp(modifier: Modifier = Modifier) {
 
                 is InfoRoute -> NavEntry(key) {
                     InfoScreen(
-                        // Por ahora vacío; luego vendrá del ViewModel con todos los reportes de Room.
+                        // Por ahora vacío. Luego vendrá del ViewModel con TODOS los reportes de Supabase
                         missingState = InfoListState.Success(emptyList()),
                         emergencyState = InfoListState.Success(emptyList()),
                         onNotificationsClick = { /* próximamente */ },
@@ -138,7 +138,7 @@ fun MyApp(modifier: Modifier = Modifier) {
                 }
 
                 is ProfileRoute -> NavEntry(key) {
-                    // Por ahora datos de prueba; luego vendrán del ViewModel y de Room.
+                    // Por ahora datos de prueba; luego vendrán del ViewModel / Supabase
                     val profile = remember {
                         UserProfileUi(
                             fullName = "Nombre y Apellidos",

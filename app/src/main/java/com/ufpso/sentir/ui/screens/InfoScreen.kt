@@ -352,6 +352,7 @@ private fun MissingInfoCard(
             horizontalArrangement = Arrangement.spacedBy(14.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
+            // Foto. Cuando uses Supabase Storage, aquí va AsyncImage (Coil) con report.photoUrl
             Surface(
                 modifier = Modifier.size(84.dp),
                 shape = RoundedCornerShape(16.dp),

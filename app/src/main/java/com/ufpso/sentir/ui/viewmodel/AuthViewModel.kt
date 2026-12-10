@@ -6,17 +6,15 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.ufpso.sentir.data.local.database.AppDatabase
-import com.ufpso.sentir.data.local.entity.UserEntity
-import com.ufpso.sentir.data.model.RegisterRequest
-import com.ufpso.sentir.data.repository.AuthResult
-import com.ufpso.sentir.data.repository.UserRepository
+import com.ufpso.sentir.data.AuthRepository
+import com.ufpso.sentir.data.SentirApi
+import com.ufpso.sentir.data.remote.RegisterRequest
+import com.ufpso.sentir.data.remote.UserDto
 import kotlinx.coroutines.launch
 
-class AuthViewModel(application: Application) : AndroidViewModel(application) {
-    private val repository = UserRepository(
-        AppDatabase.getInstance(application).userDao()
-    )
+class AuthViewModel(app: Application) : AndroidViewModel(app) {
+
+    private val repo: AuthRepository get() = SentirApi.auth
 
     var loginError by mutableStateOf<String?>(null)
         private set
@@ -24,24 +22,17 @@ class AuthViewModel(application: Application) : AndroidViewModel(application) {
         private set
     var isLoading by mutableStateOf(false)
         private set
-    var currentUser by mutableStateOf<UserEntity?>(null)
+    var currentUser by mutableStateOf<UserDto?>(null)
         private set
 
     fun login(email: String, password: String, onSuccess: () -> Unit) {
         viewModelScope.launch {
             isLoading = true
             loginError = null
-            try {
-                when (val result = repository.login(email, password)) {
-                    is AuthResult.Success -> {
-                        currentUser = result.user
-                        onSuccess()
-                    }
-                    is AuthResult.Error -> loginError = result.message
-                }
-            } finally {
-                isLoading = false
-            }
+            repo.login(email, password)
+                .onSuccess { currentUser = it; onSuccess() }
+                .onFailure { loginError = it.message }
+            isLoading = false
         }
     }
 
@@ -49,14 +40,10 @@ class AuthViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             isLoading = true
             registerError = null
-            try {
-                when (val result = repository.register(request)) {
-                    is AuthResult.Success -> onSuccess()
-                    is AuthResult.Error -> registerError = result.message
-                }
-            } finally {
-                isLoading = false
-            }
+            repo.register(request)
+                .onSuccess { onSuccess() }
+                .onFailure { registerError = it.message }
+            isLoading = false
         }
     }
 
